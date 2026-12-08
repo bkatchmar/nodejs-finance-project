@@ -1,0 +1,43 @@
+{
+  "name": "nodejs-finance-project",
+  "version": "0.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npm start",
+    "dev:client": "vite",
+    "dev:server": "node --env-file=.env --watch index.js",
+    "build": "vite build",
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bkatchmar/nodejs-finance-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bkatchmar/nodejs-finance-project/issues"
+  },
+  "homepage": "https://github.com/bkatchmar/nodejs-finance-project#readme",
+  "engines": {
+    "node": "22.x"
+  },
+  "private": true,
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "@vitejs/plugin-react": "^5.2.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "csv-parse": "^7.0.3",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "vite": "^7.3.8"
+  }
+}
