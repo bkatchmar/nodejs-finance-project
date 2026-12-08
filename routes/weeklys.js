@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { parse } from "csv-parse/sync";
+import YahooFinance from "yahoo-finance2";
 
 const WEEKLY_FILE = "https://www.cboe.com/available_weeklys/get_csv_download/";
 const router = Router();
@@ -7,6 +8,7 @@ const router = Router();
 router.get("/", async (req, res) => {
 	try {
 		const response = await fetch(WEEKLY_FILE);
+		const yahooFinance = new YahooFinance({ suppressNotices: ["yahooSurvey"] });
 
 		if (!response.ok) {
 			throw new Error(`HTTP error: ${response.status}`);
@@ -28,9 +30,29 @@ router.get("/", async (req, res) => {
 				name: row[1],
 			}));
 
-		res.json(returnedRecords);
+		// Separate the tickers
+		let tickers = [];
+		for (var x = 0; x < returnedRecords.length; x++) {
+			tickers.push(returnedRecords[x].symbol);
+		}
+
+		// Get quotes from yahoo finance
+		const quotes = await yahooFinance.quote(tickers);
+		let pairedData = quotes.map((q) => ({
+			type: q.quoteType,
+			price: q.regularMarketPrice,
+			symbol: q.symbol,
+			name: q.longName ?? "",
+			rating:
+				q.averageAnalystRating
+					?.replace(/^\d+(\.\d+)?\s*-\s*/, "")
+					.toUpperCase() ?? "N/A",
+		}));
+
+		res.json(pairedData);
 	} catch (error) {
 		console.error("Failed to retrieve settings:", error.code);
+		console.error(error);
 
 		res.status(500).json({
 			error: "Failed to retrieve settings",
