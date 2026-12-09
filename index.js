@@ -33,6 +33,11 @@ app.use("/api", (req, res) => {
 });
 
 // Allow React Router to handle frontend routes
+app.get("/{*splat}", (req, res) => {
+	res.sendFile(path.join(__dirname, "dist", "index.html"));
+});
+
+// Allow React Router to handle frontend routes
 app.listen(PORT, "0.0.0.0", () => {
 	console.log(`Finance Project server running on port ${PORT}`);
 });
